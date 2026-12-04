@@ -130,6 +130,10 @@ extension CalculatorView {
         // on every repeat tick while a key is held -- the emulator does
         // its own repeat handling once a key is down.
         guard !event.modifierFlags.contains(.command), !event.isARepeat else { return }
+        if event.keyCode == KeyMapping.keypadClearKeyCode {
+            tap(KeyMapping.clearSequence)
+            return
+        }
         guard let code = KeyMapping.code(forCharacters: event.charactersIgnoringModifiers ?? "")
             ?? specialKeyCode(for: event) else { return }
         heldKeys.press(physicalKeyCode: event.keyCode, logicalCode: code)
@@ -145,6 +149,24 @@ extension CalculatorView {
         bridge.pressKey(code, down: false)
         pressedKeys.remove(code)
         setNeedsDisplay(bounds)
+    }
+
+    /// Taps each code in turn (down, 0.1s, up, 0.1s gap) so multi-key
+    /// chords like CLR (shift, then <-) register with the ROM.
+    private func tap(_ codes: [Int32]) {
+        for (i, code) in codes.enumerated() {
+            let start = Double(i) * 0.25
+            DispatchQueue.main.asyncAfter(deadline: .now() + start) { [weak self] in
+                self?.pressedKeys.insert(code)
+                self?.bridge.pressKey(code, down: true)
+                self?.setNeedsDisplay(self?.bounds ?? .zero)
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + start + 0.1) { [weak self] in
+                self?.bridge.pressKey(code, down: false)
+                self?.pressedKeys.remove(code)
+                self?.setNeedsDisplay(self?.bounds ?? .zero)
+            }
+        }
     }
 
     private func specialKeyCode(for event: NSEvent) -> Int32? {

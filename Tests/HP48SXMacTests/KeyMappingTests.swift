@@ -14,6 +14,15 @@ final class KeyMappingTests: XCTestCase {
         XCTAssertEqual(KeyMapping.code(forSpecialKey: .delete), 28)
     }
 
+    func testKeypadEnterAndOperatorsMap() {
+        XCTAssertEqual(KeyMapping.code(forCharacters: "\u{3}"), 24) // keypad Enter
+        XCTAssertEqual(KeyMapping.code(forCharacters: "/"), 33)
+        XCTAssertEqual(KeyMapping.code(forCharacters: "*"), 38)
+        XCTAssertEqual(KeyMapping.code(forCharacters: "-"), 43)
+        XCTAssertEqual(KeyMapping.code(forCharacters: "+"), 48)
+        XCTAssertEqual(KeyMapping.clearSequence, [39, 28]) // right-shift, <-
+    }
+
     func testLetterAMapsToButtonZero() {
         XCTAssertEqual(KeyMapping.code(forCharacters: "a"), 0)
         XCTAssertEqual(KeyMapping.code(forCharacters: "A"), 0)

@@ -20,6 +20,24 @@ direct link: **[HP48SX.dmg](https://github.com/my-hash/HP48SX-mac/releases/downl
 Open the DMG and drag **48SX** into **Applications**. No warnings, no
 right-click workarounds — it's properly code-signed and notarized by Apple.
 
+## Keyboard shortcuts
+
+Click the calculator window, then type. Digits, letters (the menu and
+alpha keys), Return, Space, `.` and the arrow keys work as on the keycaps.
+The number pad is fully mapped:
+
+| Mac key | HP 48SX key |
+|---|---|
+| Return or numpad Enter | **ENTER** |
+| Numpad `/` | **÷** |
+| Numpad `*` | **×** |
+| Numpad `-` | **−** |
+| Numpad `+` | **+** |
+| Numpad Clear | **CLR** (right-shift, then ←; clears the stack) |
+| Delete / Backspace | **←** |
+
+The main-row `/` and `-` keys also map to ÷ and −.
+
 ## Why the HP 48SX
 
 HP released the 48SX in 1993, and three decades later people still hunt
