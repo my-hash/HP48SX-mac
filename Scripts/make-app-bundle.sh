@@ -21,8 +21,8 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
     <key>CFBundleName</key><string>48SX</string>
     <key>CFBundleDisplayName</key><string>48SX</string>
     <key>CFBundleIdentifier</key><string>com.my-hash.hp48sxmac</string>
-    <key>CFBundleVersion</key><string>1.0</string>
-    <key>CFBundleShortVersionString</key><string>1.0</string>
+    <key>CFBundleVersion</key><string>1.1</string>
+    <key>CFBundleShortVersionString</key><string>1.1.0</string>
     <key>CFBundleExecutable</key><string>HP48SXMac</string>
     <key>CFBundleIconFile</key><string>AppIcon</string>
     <key>CFBundlePackageType</key><string>APPL</string>

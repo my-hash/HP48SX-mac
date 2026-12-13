@@ -15,7 +15,7 @@ as the original hardware.
 
 Grab the signed, notarized build from
 [Releases](https://github.com/my-hash/HP48SX-mac/releases/latest) —
-direct link: **[HP48SX.dmg](https://github.com/my-hash/HP48SX-mac/releases/download/v1.0.0/HP48SX.dmg)**.
+direct link: **[HP48SX.dmg](https://github.com/my-hash/HP48SX-mac/releases/download/v1.1.0/HP48SX.dmg)**.
 
 Open the DMG and drag **48SX** into **Applications**. No warnings, no
 right-click workarounds — it's properly code-signed and notarized by Apple.

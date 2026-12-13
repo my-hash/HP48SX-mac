@@ -26,8 +26,8 @@ cd "$(dirname "$0")/.."
 # That stores it in your keychain once; this script just references the
 # profile name from then on.
 # ---------------------------------------------------------------------
-SIGN_ID="Developer ID Application: YOUR NAME HERE (YOUR_TEAM_ID)"
-NOTARY_PROFILE="your-notary-profile-name"
+SIGN_ID="Developer ID Application: AVERY JOHN PALOS! (CK2L2D8C7A)"
+NOTARY_PROFILE="hp48sx-notary"
 
 ./Scripts/make-app-bundle.sh
 
